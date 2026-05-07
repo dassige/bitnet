@@ -1,0 +1,17 @@
+networks:
+  docker_common:
+    external: true
+      
+
+services:
+  bitnet_server:
+    build: .
+    container_name: bitnet_server
+    stdin_open: true # Equivalent to -i
+    tty: true        # Equivalent to -t
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    networks:
+      - docker_common
+ 
